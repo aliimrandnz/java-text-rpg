@@ -1,6 +1,8 @@
 package io.github.aliimrandnz.rpg;
 
 import io.github.aliimrandnz.rpg.characters.GameCharacter;
+import io.github.aliimrandnz.rpg.items.Inventory;
+import io.github.aliimrandnz.rpg.items.Item;
 
 public class Main {
     public static void main(String[] args) {
@@ -18,6 +20,20 @@ public class Main {
         party[0].printStatus();
         party[1].printStatus();
         GameCharacter.strongest(party).printStatus();
+
+        Inventory inv = new Inventory(3);
+        System.out.println(inv.add(new Item("Sword", 50)));
+        System.out.println(inv.add(new Item("Shield", 30)));
+        System.out.println(inv.add(new Item("Potion", 10)));
+        System.out.println(inv.add(new Item("Bow", 40)));
+        System.out.println(inv.getSize());
+        System.out.println(inv.totalValue());
+        System.out.print(inv.listItems());
+        System.out.println(GameCharacter.getCount());
+
+        party[0].getInventory().add(new Item("Sword", 50));
+        party[0].getInventory().add(new Item("Potion", 10));
+        System.out.print(party[0].getInventory().listItems());
 
 
     }

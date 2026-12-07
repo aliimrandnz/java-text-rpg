@@ -1,29 +1,31 @@
 package io.github.aliimrandnz.rpg.characters;
 
+import io.github.aliimrandnz.rpg.items.Inventory;
+
 public class GameCharacter {
-    String name;
-    int hp;
-    int maxHp;
-    int attackPower;
+    private String name;
+    private int hp;
+    private int maxHp;
+    private int attackPower;
+
+    private Inventory inventory;
+
+    private static int count;
 
     public GameCharacter(String name, int maxHp, int attackPower){
         this.name = name;
         this.hp = maxHp;
         this.maxHp = maxHp;
         this.attackPower = attackPower;
+        this.inventory = new Inventory(5);
+        count++;
     }
     public GameCharacter(String name){
-        this.name = name;
-        maxHp = 100;
-        hp = maxHp;
-        attackPower = 10;
+        this(name, 100, 10);
     }
 
     public boolean isAlive(){
-        if(hp>0){
-            return true;
-        }
-        return false;
+        return hp > 0;
     }
 
     public void takeDamage(int amount){
@@ -39,9 +41,28 @@ public class GameCharacter {
             hp=maxHp;
         }
     }
+    public String getName(){
+        return name;
+    }
 
     public int getHp(){
         return hp;
+    }
+
+    public int getMaxHp(){
+        return maxHp;
+    }
+
+    public int getAttackPower(){
+        return attackPower;
+    }
+
+    public static int getCount(){
+        return count;
+    }
+
+    public Inventory getInventory(){
+        return inventory;
     }
 
     public void attack(GameCharacter target){
@@ -50,7 +71,14 @@ public class GameCharacter {
     }
 
     public void printStatus(){
-        System.out.println(name + ": " +  hp+"/"+maxHp + " HP");
+        StringBuilder sb = new StringBuilder();
+        sb.append(name);
+        sb.append(": ");
+        sb.append(hp);
+        sb.append("/");
+        sb.append(maxHp);
+        sb.append(" HP");
+        System.out.println(sb.toString());
     }
 
     public static GameCharacter strongest(GameCharacter[] list){
